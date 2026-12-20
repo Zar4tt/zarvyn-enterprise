@@ -1,0 +1,12 @@
+.debs/
+.runtime/
+.venv/
+__pycache__/
+.*_cache/
+*.db*
+*.sqlite*
+state/
+.env
+build/
+dist/
+*.egg-info/

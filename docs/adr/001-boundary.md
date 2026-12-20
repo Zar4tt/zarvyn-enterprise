@@ -1,0 +1,3 @@
+# 001 • Tenant-aware idempotency
+
+Accepted. A global request ID collides across tenants. Use a compound key (tenant, uid), scope the credential before inserting, accept exact retries and reject changed content for an existing key. Twenty concurrent deliveries are expected to yield one insert. A separate queue adds deployment cost so the first version uses a transaction to commit detection and queue completion together. Contention and a single storage boundary limit scale.

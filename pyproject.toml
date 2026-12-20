@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zarvyn-enterprise"
+version = "0.1.0"
+description = "A local lab for telemetry ingestion, tenant isolation and recovery"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+test = ["ruff==0.12.3", "mypy==1.16.1"]
+
+[project.scripts]
+zarvyn-enterprise = "service:demo"
+
+[tool.setuptools]
+py-modules = ["service"]
+packages = ["zarvyn_ui"]
+
+[tool.setuptools.package-data]
+zarvyn_ui = ["index.html"]
