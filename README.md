@@ -44,3 +44,6 @@ After installation, you can run `zarvyn-enterprise` from another writable direct
 The demo binds to loopback. Other local users can read the aggregate metrics. Credentials live in memory for one run. The service uses synthetic tenants and a single SQLite writer. Running it in production would require a different identity and availability model.
 
 Read the [incident exercise](docs/incident.md), [decision on tenant isolation](docs/adr/001-boundary.md) and [recovery plan](docs/adr/002-recovery.md). The code is available under the [MIT license](LICENSE).
+
+The threat model and security requirements behind this service are documented in
+[zarvyn](https://github.com/Zar4tt/zarvyn).
