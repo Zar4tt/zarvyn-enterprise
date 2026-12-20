@@ -1,0 +1,22 @@
+name: verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[test]"
+      - run: make test
+      - name: Check the installed dashboard outside the checkout
+        working-directory: /tmp
+        run: |
+          zarvyn-enterprise &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8181/ | grep -q 'Telemetry overview'
