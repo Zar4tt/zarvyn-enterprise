@@ -1,5 +1,7 @@
 # ZARVYN Enterprise
 
+[![CI](https://github.com/Zar4tt/zarvyn-enterprise/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zar4tt/zarvyn-enterprise/actions/workflows/ci.yml)
+
 A producer sends an event, times out and tries again. Should that second request trigger another alert? And what happens if two customers happen to use the same event ID?
 
 ZARVYN Enterprise is a small service I use to explore those questions in a hands-on engineering program. You can run it locally, watch the queue drain and check how the service handles retries, access decisions and recovery.
